@@ -477,6 +477,7 @@ For a complete product, see the [Eolas Chatbot for WordPress](https://github.com
 
 - [Live connections](https://eolas.cloud/docs/live-connections): the full guide, with the protocol and the JavaScript SDK
 - [Variables](https://eolas.cloud/docs/variables), [inputs and forms](https://eolas.cloud/docs/inputs), [webhooks](https://eolas.cloud/docs/webhooks), [security](https://eolas.cloud/docs/security)
+- SDKs for other languages: [JavaScript](https://github.com/eolascloud/workflow-sdk-js), [Flutter and Dart](https://github.com/eolascloud/workflow-sdk-flutter), [Rust](https://github.com/eolascloud/workflow-sdk-rust)
 - [Support](https://eolas.cloud/support)
 
 ## License
