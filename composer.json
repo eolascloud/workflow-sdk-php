@@ -1,0 +1,18 @@
+{
+    "name": "eolas.cloud/workflow-sdk",
+    "description": "Run Eolas workflows from PHP: live runs, streamed text, human input, voice messages, safe access for visitors' browsers and webhooks.",
+    "type": "library",
+    "license": "MIT",
+    "homepage": "https://eolas.cloud/docs/live-connections",
+    "keywords": ["eolas", "eolas-cloud", "workflow", "automation", "ai-agents", "websocket", "webhook", "sdk"],
+    "authors": [{"name": "Eolas", "homepage": "https://eolas.cloud"}],
+    "support": {"source": "https://github.com/eolascloud/workflow-sdk-php", "docs": "https://eolas.cloud/docs/live-connections", "issues": "https://eolas.cloud/support"},
+    "require": {
+        "php": ">=7.4",
+        "ext-json": "*",
+        "ext-openssl": "*"
+    },
+    "autoload": {
+        "psr-4": {"Eolas\\Workflow\\": "src/"}
+    }
+}
