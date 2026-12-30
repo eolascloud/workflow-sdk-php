@@ -3,7 +3,7 @@
 namespace Eolas\Workflow;
 
 /**
- * A live connection from your server to one Eolas workflow.
+ * A live connection from your server to one Eolas Cloud workflow.
  *
  *     $client = new Client(['url' => 'wss://api.eolas.cloud/api/wf-external/…', 'secret' => '…']);
  *     $result = $client->runAndWait(['city' => 'Dublin']);
@@ -34,7 +34,7 @@ class Client
     /** @var Run|null The run that was started last. */
     private $latest = null;
 
-    /** @var Run|string|null What Eolas answered to the run being started: the run, or why not. */
+    /** @var Run|string|null What Eolas Cloud answered to the run being started: the run, or why not. */
     private $started = null;
 
     /** @var bool */
@@ -44,7 +44,7 @@ class Client
      * @param array $options url: from the Workflow SDK step (or a server address, with publicToken);
      *                       secret: from the same step, required;
      *                       timeout: seconds to connect or start a run, default 10;
-     *                       origin: sent to Eolas, for the step's list of allowed origins;
+     *                       origin: sent to Eolas Cloud, for the step's list of allowed origins;
      *                       userAgent; verifySsl: default true, only turn it off for local tests.
      */
     public function __construct(array $options)
@@ -145,7 +145,7 @@ class Client
         $hello = $text === null ? null : Json::decode($text);
         if (($hello['type'] ?? '') !== 'connected') {
             $socket->close();
-            throw new EolasException('Eolas accepted the connection but did not say which workflow it is.');
+            throw new EolasException('Eolas Cloud accepted the connection but did not say which workflow it is.');
         }
         $this->socket = $socket;
         return $this->info = [
@@ -165,7 +165,7 @@ class Client
     /**
      * Start a run. Add listeners to it, then wait() for it.
      *
-     * @throws EolasException When Eolas refuses it, for instance because your credits ran out.
+     * @throws EolasException When Eolas Cloud refuses it, for instance because your credits ran out.
      */
     public function run(array $inputs = []): Run
     {
@@ -187,7 +187,7 @@ class Client
             $deadline = microtime(true) + (float) $this->options['timeout'];
             while ($this->started === null) {
                 if (!$this->handleNext($deadline)) {
-                    throw new TimeoutException('Eolas did not start the run in time.');
+                    throw new TimeoutException('Eolas Cloud did not start the run in time.');
                 }
             }
         } finally {
@@ -279,7 +279,7 @@ class Client
                 $this->started = $this->latest = $this->runs[$id] = new Run($this, $id);
             }
         } elseif ($type === 'error') {
-            $reason = (string) ($message['message'] ?? 'Eolas reported an error.');
+            $reason = (string) ($message['message'] ?? 'Eolas Cloud reported an error.');
             if ($this->starting && $this->started === null && $id === null) {
                 $this->started = $reason;
             } elseif ($id === null ? $this->latest : isset($this->runs[$id])) {

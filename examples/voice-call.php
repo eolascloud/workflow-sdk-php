@@ -53,7 +53,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 import { EolasWorkflowClient, floatTo16BitPcm, pcm16ToFloat } from 'https://eolas.cloud/sdk/workflow-sdk.js';
 
 const $ = (id) => document.getElementById(id);
-const RATE = 24000; // What Eolas sends and expects.
+const RATE = 24000; // What Eolas Cloud sends and expects.
 let audio, playAt = 0, playing = [];
 
 $('call').onclick = async () => {

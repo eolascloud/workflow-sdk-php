@@ -1,6 +1,6 @@
-# Eolas Workflow SDK for PHP
+# Eolas Cloud Workflow SDK for PHP
 
-Run [Eolas](https://eolas.cloud) workflows from your PHP app: a website, a WordPress plugin, a queue worker or a command-line script.
+Run [Eolas Cloud](https://eolas.cloud) workflows from your PHP app: a website, a WordPress plugin, a queue worker or a command-line script.
 
 - Start runs and get their results
 - Follow each step, and stream an agent's text as it's written
@@ -28,12 +28,12 @@ Not using Composer? See [Without Composer](#without-composer).
 
 ## Quick start
 
-**1. Turn on the connection.** In the Eolas app, add a **Workflow SDK** node to your workflow. It needs no edges. Open it and press **Generate Keys**. You get:
+**1. Turn on the connection.** In the Eolas Cloud app, add a **Workflow SDK** node to your workflow. It needs no edges. Open it and press **Generate Keys**. You get:
 
 - a **URL**: `wss://api.eolas.cloud/api/wf-external/<public token>`
 - a **secret**, shown once. It can start runs on your account, so keep it on your server
 
-No Eolas account yet? [Create your first workflow](https://eolas.cloud/docs/getting-started).
+No Eolas Cloud account yet? [Create your first workflow](https://eolas.cloud/docs/getting-started).
 
 **2. Keep both out of your code**, for instance in environment variables:
 
@@ -90,7 +90,7 @@ $result->status;            // 'completed', 'failed' or 'cancelled'
 $result->outputs['reply'];  // what the step with the key "reply" returned
 $result->finalOutput;       // what the last step returned
 $result->error;             // why it failed, or null
-$result->runId;             // to find the run in Eolas
+$result->runId;             // to find the run in Eolas Cloud
 ```
 
 A step's key is the name you use for it in the workflow, as in `{{reply}}`. Prefer `outputs['reply']` to `finalOutput` in real code: it stays right when somebody adds a step at the end.
@@ -112,7 +112,7 @@ $run->on('text', function ($text) {
 $result = $run->wait(120);
 ```
 
-When time runs out, `wait()` throws a `TimeoutException` and the run goes on in Eolas. Call `wait()` again to keep following it, or `$run->cancel()` to stop it.
+When time runs out, `wait()` throws a `TimeoutException` and the run goes on in Eolas Cloud. Call `wait()` again to keep following it, or `$run->cancel()` to stop it.
 
 | Event | What your function gets |
 |---|---|
@@ -124,11 +124,11 @@ When time runs out, `wait()` throws a `TimeoutException` and the run goes on in 
 | `tts` | `nodeKey`, `text`, `autoPlay`, `requireConfirmation`: a Text to Speech step speaks |
 | `audio` | `nodeKey`, `base64`, `sampleRate`, `format`, `seq`: a piece of that speech. The format `raw` is 16-bit mono PCM, without a WAV header |
 | `file` | `nodeKey`, `filename`, `mimeType`, `base64`: a file shown by a File Preview step |
-| `error` | `message`: Eolas refused something you sent for this run |
+| `error` | `message`: Eolas Cloud refused something you sent for this run |
 | `finished` | the `RunResult` that `wait()` returns |
-| `event` | every message, exactly as Eolas sent it |
+| `event` | every message, exactly as Eolas Cloud sent it |
 
-An exception you throw in one of these functions reaches your code, and none of them is called again for this run. The run itself goes on in Eolas, unless you `cancel()` it.
+An exception you throw in one of these functions reaches your code, and none of them is called again for this run. The run itself goes on in Eolas Cloud, unless you `cancel()` it.
 
 ## Answer a step
 
@@ -159,7 +159,7 @@ $run->on('input', function ($question) use ($run) {
 });
 ```
 
-**Speech to Text.** Send a WebM, Ogg, WAV, MP3, MP4 or FLAC recording within 5 minutes, and Eolas transcribes it:
+**Speech to Text.** Send a WebM, Ogg, WAV, MP3, MP4 or FLAC recording within 5 minutes, and Eolas Cloud transcribes it:
 
 ```php
 $run->on('stt', function ($step) use ($run) {
@@ -205,7 +205,7 @@ $run->wait(120);
 
 ## Voice calls
 
-A live conversation needs sound in both directions at once, so the visitor's browser talks to Eolas itself, with the [JavaScript SDK](https://www.npmjs.com/package/@eolas.cloud/workflow-sdk). Your server decides what the call is, and gives the browser access to that one run. The workflow needs a **Realtime Speech** step.
+A live conversation needs sound in both directions at once, so the visitor's browser talks to Eolas Cloud itself, with the [JavaScript SDK](https://www.npmjs.com/package/@eolas.cloud/workflow-sdk). Your server decides what the call is, and gives the browser access to that one run. The workflow needs a **Realtime Speech** step.
 
 ```php
 // start-call.php
@@ -259,7 +259,7 @@ $started = Webhook::trigger(getenv('EOLAS_WEBHOOK_URL'), ['orderId' => 1042, 'to
 echo $started['runId'];
 ```
 
-With **signed requests** on (Eolas format), add the signing secret:
+With **signed requests** on (Eolas Cloud format), add the signing secret:
 
 ```php
 Webhook::trigger(getenv('EOLAS_WEBHOOK_URL'), ['orderId' => 1042], [
@@ -285,8 +285,8 @@ try {
 } catch (TimeoutException $error) {
     // It took over a minute, and was cancelled
 } catch (EolasException $error) {
-    // Eolas couldn't be reached, or refused the connection or the run
-    error_log("Eolas ($error->httpStatus): " . $error->getMessage());
+    // Eolas Cloud couldn't be reached, or refused the connection or the run
+    error_log("Eolas Cloud ($error->httpStatus): " . $error->getMessage());
 }
 ```
 
@@ -295,7 +295,7 @@ try {
 - **Wrong options**, such as an empty secret, throw PHP's own `InvalidArgumentException`.
 - Log these messages, but don't show them to visitors: they're written for you.
 
-`httpStatus` says why Eolas refused a connection or a webhook. It's 0 for everything else, such as a refused run, a network problem or a timeout.
+`httpStatus` says why Eolas Cloud refused a connection or a webhook. It's 0 for everything else, such as a refused run, a network problem or a timeout.
 
 | Status | Meaning |
 |---|---|
@@ -303,14 +303,14 @@ try {
 | 401 | The secret, or the webhook's signature, is wrong. Also check your server's clock |
 | 402 | Webhook: your credits are used up |
 | 403 | The Workflow SDK node doesn't allow this origin or IP address, or needs new keys |
-| 404 | Eolas doesn't know this URL. Generate the keys, or the webhook URL, again |
+| 404 | Eolas Cloud doesn't know this URL. Generate the keys, or the webhook URL, again |
 | 409 | Webhook: this signed request was already received |
 | 413 | Webhook: over 1 MB |
 | 429 | Too many requests: wait a little and try again |
 
 When your credits are used up, `run()` throws an `EolasException` that says so.
 
-**Something else?** "Could not send to the server" or "The server closed the connection" right after you send a file or a recording usually means it was too large: see [Limits](#limits). If nothing happens after a run starts, listen to `event` to see everything Eolas sends:
+**Something else?** "Could not send to the server" or "The server closed the connection" right after you send a file or a recording usually means it was too large: see [Limits](#limits). If nothing happens after a run starts, listen to `event` to see everything Eolas Cloud sends:
 
 ```php
 $run->on('event', function ($message) { error_log(json_encode($message)); });
@@ -330,8 +330,8 @@ $run->on('event', function ($message) { error_log(json_encode($message)); });
 | | |
 |---|---|
 | New connections | About 60 a minute from one IP address, and all your visitors share your server's. Runs on an open connection don't count |
-| One message to Eolas | 4 MB: a recording or a set of files of about 3 MB |
-| One message from Eolas | 24 MB |
+| One message to Eolas Cloud | 4 MB: a recording or a set of files of about 3 MB |
+| One message from Eolas Cloud | 24 MB |
 | Tokens | Work once, for 1 hour at most |
 | Runs at the same time | Set by [your plan](https://eolas.cloud/docs/plans). More runs wait their turn |
 
@@ -339,7 +339,7 @@ $run->on('event', function ($message) { error_log(json_encode($message)); });
 
 While `wait()` runs, it holds one PHP process and one request. nginx gives up on PHP after 60 seconds without output, unless you raise `fastcgi_read_timeout`, and PHP-FPM may have a `request_terminate_timeout`. For runs that take longer, use a queue worker or a webhook.
 
-If your PHP process stops, the run goes on in Eolas. You can't follow it again from a new connection, so have the workflow save or send its result if you can't afford to lose it.
+If your PHP process stops, the run goes on in Eolas Cloud. You can't follow it again from a new connection, so have the workflow save or send its result if you can't afford to lose it.
 
 ### Queue workers and other long-running scripts
 
@@ -406,7 +406,7 @@ $eolas->method('runAndWait')->willReturn(
 | `secret` | Required. The secret from the same node |
 | `publicToken` | Only when `url` is just a server address, such as `https://api.eolas.cloud` |
 | `timeout` | Seconds to connect, and to start a run. 10 |
-| `origin` | Sent to Eolas, for the node's list of allowed origins |
+| `origin` | Sent to Eolas Cloud, for the node's list of allowed origins |
 | `userAgent` | Names your app in the connection |
 | `verifySsl` | `true`. Only turn it off for local tests |
 
@@ -471,7 +471,7 @@ Run `composer install` in this folder and set the two environment variables from
 | [stream.php](examples/stream.php): a page that shows an answer as it's written | `php -S localhost:8000 examples/stream.php` |
 | [voice-call.php](examples/voice-call.php): a page to talk to a workflow | `php -S localhost:8000 examples/voice-call.php` |
 
-For a complete product, see the [Eolas Chatbot for WordPress](https://github.com/eolascloud/eolas-chatbot-wordpress). It uses this SDK for messages, voice messages and site search, and both SDKs for live calls.
+For a complete product, see the [Eolas Cloud Chatbot for WordPress](https://github.com/eolascloud/eolas-chatbot-wordpress). It uses this SDK for messages, voice messages and site search, and both SDKs for live calls.
 
 ## Help
 

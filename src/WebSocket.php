@@ -154,7 +154,7 @@ class WebSocket
                 if ($type === 0x1) {
                     return $message;
                 }
-                $message = ''; // Eolas sends everything this SDK uses as text.
+                $message = ''; // Eolas Cloud sends everything this SDK uses as text.
             }
         }
     }

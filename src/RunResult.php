@@ -17,7 +17,7 @@ class RunResult
     /** @var string The output of the last step that produced one. */
     public $finalOutput;
 
-    /** @var string|null Why it failed, when Eolas said so. */
+    /** @var string|null Why it failed, when Eolas Cloud said so. */
     public $error;
 
     public function __construct(int $runId, string $status, array $outputs, string $finalOutput, ?string $error)

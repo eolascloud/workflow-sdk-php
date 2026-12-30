@@ -8,7 +8,7 @@ class Webhook
     /**
      * @param string $url     The workflow's webhook URL. Treat it like a password.
      * @param array  $inputs  Become {{input.<key>}} in the workflow.
-     * @param array  $options signingSecret (when "signed requests" is on, Eolas format), headers
+     * @param array  $options signingSecret (when "signed requests" is on, Eolas Cloud format), headers
      *                        (name => value), timeout (seconds, default 15).
      * @return array{status: string, runId: int, workflowId: int}
      * @throws EolasException With httpStatus: 401 bad signature, 402 out of credits, 429 limit reached.

@@ -17,9 +17,9 @@ namespace Eolas\Workflow;
  *              the step, or two minutes
  * - audio      nodeKey, base64, sampleRate, format, seq: a piece of a Text to Speech step's audio
  * - file       nodeKey, filename, mimeType, base64
- * - error      message: Eolas refused something you sent for this run
+ * - error      message: Eolas Cloud refused something you sent for this run
  * - finished   RunResult
- * - event      every message, as Eolas sent it
+ * - event      every message, as Eolas Cloud sent it
  */
 class Run
 {
@@ -62,7 +62,7 @@ class Run
      * Follow the run until it ends.
      *
      * @param float $timeout Seconds.
-     * @throws TimeoutException When it's still going. It keeps running in Eolas unless you cancel() it.
+     * @throws TimeoutException When it's still going. It keeps running in Eolas Cloud unless you cancel() it.
      */
     public function wait(float $timeout = 300): RunResult
     {
@@ -221,7 +221,7 @@ class Run
             }
         }
         $error = (string) ($message['error'] ?? '');
-        if ($error === '' && $this->status === 'failed') { // Eolas said it when the step failed.
+        if ($error === '' && $this->status === 'failed') { // Eolas Cloud said it when the step failed.
             $error = (string) (array_column($this->nodes, 'error')[0] ?? '');
         }
         $this->result = new RunResult($this->id, $this->status, $this->outputs, $final, $error === '' ? null : $error);

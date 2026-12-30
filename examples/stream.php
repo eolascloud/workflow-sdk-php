@@ -51,7 +51,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             echo $result->outputs[REPLY] ?? 'Sorry, there is no answer.';
         }
     } catch (EolasException $error) {
-        error_log('Eolas: ' . $error->getMessage()); // For you, not for visitors.
+        error_log('Eolas Cloud: ' . $error->getMessage()); // For you, not for visitors.
         echo 'Sorry, something went wrong. Please try again.';
     }
     return;
